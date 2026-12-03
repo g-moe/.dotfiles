@@ -47,13 +47,17 @@ Code is how we do a majority of our communication, so it must be easy to read. T
 - Use empty lines to break up long-scoped function, method, or script blocks. Group together relevant code in "chunks" and add a top-line comment to narrate the long scope (see coding comment example below).
 - Keep cyclomatic complexity low.
 - Do not nest ternaries.
-- No magic values (numbers, strings, etc).
+- No magic values: name a value whose meaning is hidden in the number or string, such as a unit conversion (`MS_PER_SECOND`), a calendar fact (`DAYS_PER_WEEK`), a bit mask, a provider code (`PROVIDER_ORDER_STATUS_FILLED = 'F'`), or a storage key (`LAYOUT_STORAGE_KEY = 'tradester:layout'`).
+  A value is not magic when something already names it, so keep it as a literal:
+    - a field or default of an object parameter (`{ strategy: 'deployment' }`, `{ buildIntervalMs = 100 }`)
+    - a member of a union type (`{ label: 'Off', value: 'off' }`)
+    - a one-use literal whose line already says what it is (`(): MdFeedChange => ({ type: 'FULL' })`)
 - No code golf.
 - In comments and documentation, put one sentence per line. Never break a sentence across lines to fit a width.
 - Prefer object parameters instead of multiple positional parameters...an exception would be using positional args when in the hot-path.
 
 **Responsibility**
-- Put code where they belongs. Follow existing boundaries and naming; do not invent new terms. 
+- Put code where it belongs. Follow existing boundaries and naming; do not invent new terms. 
 
 **Naming**
 - Name things after the data they hold or the action they take, the same way at every layer: a wrapper and what it wraps use the same name for the same action and the same data.
@@ -64,6 +68,7 @@ Code is how we do a majority of our communication, so it must be easy to read. T
 - Name files in kebab-case, starting with their folder's word and then what's inside (`check/check-todos-changes.ts`), so a file name reads correctly outside its folder.
 - Use suffixes to say what kind of file it is or where it runs: `.types.ts`, `.utils.ts`, `.registry.ts`, and a runtime on tests (`.node.test.ts`, `.browser.test.ts`, `.jsdom.test.ts`, `.fixture.test.ts`).
 - Put tests in a `__tests__/` folder that mirrors the source folder, so `src/time/time-parts.ts` is tested in `src/time/__tests__/time-parts.node.test.ts`.
+- Order a file top to bottom: imports, then exports sorted from most to least important, then internal helpers.
 
 **Patterns**
 - Prefer procedural code with locality of behavior: a function reads top to bottom as commented steps, all at the same level of detail. Give a step its own function when it needs more detail than its neighbors or is reused. Don't extract just to make the caller shorter.
@@ -74,11 +79,13 @@ Code is how we do a majority of our communication, so it must be easy to read. T
 **Comments**
 
 Code carries meaning through names, constants, and types, not comments.
-Only these three comments are allowed; write no other kind, and drop any other kind you copy or move.
+Comments are rare.
+Only these two kinds are allowed; write no other kind, and drop any other kind you copy or move.
 
-1. Doc block on a function or class: what it does, what callers must know that the signature can't say, and an `@example`.
-2. Step comment: one line above each chunk of a long function, naming the step in a procedural manner.
-3. Why comment: why code is shaped oddly, or a link to the algorithm it implements.
+1. Doc block on a function, class, or component (JSDoc, or `<!-- @component -->` in Svelte): what it does, what callers must know that the signature can't say, any detail on why it is shaped this way or a link to the algorithm it implements, and an `@example`.
+2. Step comment: one line above each chunk of a long procedural function, naming the step.
+
+Details you instinctively want to put in a comment on a line of code belong in doc blocks, markdown files, and commit messages.
 
 Any other comment is replaced by code:
 
@@ -173,12 +180,20 @@ export async function runSetup(summary: SummarySection[]): Promise<SetupContext>
 }
 ```
 
-4. Why Comment (comment kind 3)
+4. Why It Is Shaped This Way Goes in the Doc Block (comment kind 1)
 ```typescript
-// Update each row's PnL
-// - A plain loop, not `.map`: this runs on every tick, and `.map` makes a new array each time.
-for (let index = 0; index < rows.length; index += 1) {
-    rows[index].pnl = toPnl({ row: rows[index], price });
+/**
+ * Update each row's PnL in place for the latest price.
+ * Uses a plain loop, not `.map`, because this runs on every tick and `.map` makes a new array each time.
+ *
+ * @example
+ * updateRowsPnl({ rows, price: 5012.25 });
+ * rows[0].pnl; // 125
+ */
+function updateRowsPnl({ rows, price }: UpdateRowsPnlParams): void {
+    for (let index = 0; index < rows.length; index += 1) {
+        rows[index].pnl = toPnl({ row: rows[index], price });
+    }
 }
 ```
 

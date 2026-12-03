@@ -37,6 +37,7 @@ source folder as a whole.
 ├── superfile/              Superfile configuration and theme
 ├── tmux/                   tmux configuration
 ├── vscode/user/            VS Code / VSCodium user settings
+├── wave/                   Wave Spaces, pinned tabs, and settings
 ├── zed/user/               Zed settings and keymap
 ├── zsh/                    Zsh startup files
 │
@@ -63,6 +64,7 @@ These folders contain application configuration, not installer logic.
 | `superfile/`    | Superfile config and generated theme.                                                           |
 | `tmux/`         | tmux configuration.                                                                             |
 | `vscode/user/`  | Editor settings, keybindings, and extensions for VS Code or VSCodium.                           |
+| `wave/`         | Wave's `browser-settings.json`: Spaces, pinned tabs, routing rules, and hotkeys.                |
 | `zed/user/`     | Zed settings and keymap, individually linked into `~/.config/zed/`.                             |
 | `zsh/`          | `.zshenv`, `.zprofile`, and `.zshrc`. The installer links these into the user's home directory. |
 
