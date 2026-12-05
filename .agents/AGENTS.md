@@ -1,5 +1,9 @@
 ## Rules
 
+## General
+
+- - KISS: prefer the simplest form: words, design, architecture, process, etc.
+
 ### Communication
 
 - Match the scope of the request. A specific ask gets a specific result; an open-ended one gets a broader one. This applies to answers, code changes, file edits, and commands alike: a question about X is answered, not acted on; a fix for X fixes X, not its neighbors. Don't extend past the request based on what you think I'll want next.
