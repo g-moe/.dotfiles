@@ -42,6 +42,9 @@ fi
 # User-installed commands
 export PATH="$HOME/.local/bin:$PATH"
 
+# Dotfiles agent-env (see .agents/agent-env.sh): agent launchers, such as Cursor's, come before the commands they wrap
+export PATH="$HOME/.dotfiles/.agents/bin:$PATH"
+
 # Prevent reload from expanding global aliases while Oh My Zsh parses plugins.
 (( ${+galiases[yank]} )) && unalias 'yank'
 

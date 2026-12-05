@@ -67,6 +67,9 @@ packages/installer/config/          installer-owned configuration loaded by stra
 packages/installer/setup/identity.sh machine name and color (full installs only)
 packages/installer/setup/agents.sh  agent configuration and usage CLI (--agents and full install)
 .agents/AGENTS.md                   global instructions shared by the coding clients
+.agents/agent-env.sh                agent commands run in bash with the zsh environment; loaded by .zshenv, Claude Code, and ~/.bash_profile
+.agents/agent-bash-profile.sh       ~/.bash_profile, linked during agent setup; reads ~/.profile, and loads agent-env.sh for agents
+.agents/bin/                        agent launchers first on PATH; cursor-agent and agent start Cursor with bash
 claude/settings.json                personal Claude Code settings linked during agent setup
 pi/settings.json                    personal Pi settings linked during agent setup; uses /bin/zsh
 codex/.codex/                       shared Codex settings linked during agent setup; config.toml links to /etc/codex, ~/.codex/config.toml stays per machine

@@ -50,6 +50,9 @@
 !/.agents/AGENTS.md
 !/.agents/CLAUDE.md
 !/.agents/agent-env.sh
+!/.agents/agent-bash-profile.sh
+!/.agents/bin/
+!/.agents/bin/**
 !/.agents/skills/
 !/.agents/skills/**
 !/.archive/

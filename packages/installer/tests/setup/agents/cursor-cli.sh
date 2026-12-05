@@ -23,17 +23,28 @@ mkdir -p "$HOME/.local/bin"
 if [[ "${CURSOR_TEST_MISSING_CLI:-0}" == 1 ]]; then
   exit 0
 fi
-cat >"$HOME/.local/bin/cursor-agent" <<'CLI'
+version_dir="$HOME/.local/share/cursor-agent/versions/2026.01.01-test"
+mkdir -p "$version_dir"
+cat >"$version_dir/cursor-agent" <<'CLI'
 #!/usr/bin/env bash
 [[ "$*" == '--version' ]] || exit 1
 printf 'version\n' >>"$CURSOR_TEST_LOG"
 exit "${CURSOR_TEST_VERSION_FAIL:-0}"
 CLI
-chmod +x "$HOME/.local/bin/cursor-agent"
-ln -s cursor-agent "$HOME/.local/bin/agent"
+chmod +x "$version_dir/cursor-agent"
+ln -s "$version_dir/cursor-agent" "$HOME/.local/bin/cursor-agent"
+ln -s "$version_dir/cursor-agent" "$HOME/.local/bin/agent"
 INSTALL
 SCRIPT
-chmod +x "$temporary_dir/bin/curl"
+
+# Report the login keychain as unlocked, or locked (status 36) as in an ssh session, and record each check.
+cat >"$temporary_dir/bin/security" <<'SCRIPT'
+#!/usr/bin/env bash
+[[ "$1" == show-keychain-info ]] || exit 1
+printf 'keychain\n' >>"$CURSOR_TEST_LOG"
+[[ "${CURSOR_TEST_KEYCHAIN:-unlocked}" == unlocked ]] || exit 36
+SCRIPT
+chmod +x "$temporary_dir/bin/curl" "$temporary_dir/bin/security"
 
 # Both platforms must install once and check the CLI on every run.
 for platform in mac linux; do
@@ -46,8 +57,13 @@ for platform in mac linux; do
   done
   [[ -x "$fake_home/.local/bin/cursor-agent" && \
     -x "$fake_home/.local/bin/agent" ]] || fail "$platform CLI installation is missing"
-  [[ "$(cat "$commands")" == $'download\nversion\nversion' ]] ||
-    fail "$platform must install once and check both runs"
+  if [[ "$platform" == mac ]]; then
+    expected=$'download\nkeychain\nversion\nkeychain\nversion'
+  else
+    expected=$'download\nversion\nversion'
+  fi
+  [[ "$(cat "$commands")" == "$expected" ]] ||
+    fail "$platform must install once and check both runs, got: $(cat "$commands")"
 
   # A broken existing CLI must fail without downloading a replacement.
   if HOME="$fake_home" PATH="$temporary_dir/bin:$PATH" \
@@ -58,6 +74,22 @@ for platform in mac linux; do
   [[ "$(grep -c '^download$' "$commands")" == 1 ]] ||
     fail "$platform must preserve the existing installation"
 done
+
+# A locked keychain on Mac checks the installed version folder instead of running the CLI, and says so.
+fake_home="$temporary_dir/mac"
+commands="$temporary_dir/locked.log"
+output="$(HOME="$fake_home" PATH="$temporary_dir/bin:$PATH" CURSOR_TEST_LOG="$commands" \
+  CURSOR_TEST_KEYCHAIN=locked bash "$strategy" mac)"
+[[ "$(cat "$commands")" == keychain ]] || fail 'A locked keychain must not run the Cursor CLI'
+[[ "$output" == *'Cursor CLI installed (2026.01.01-test); not run because the macOS login keychain is locked.'* ]] ||
+  fail "A locked keychain must report the installed version, got: $output"
+
+# A locked keychain still rejects a broken install.
+rm -rf "$fake_home/.local/share/cursor-agent"
+if HOME="$fake_home" PATH="$temporary_dir/bin:$PATH" CURSOR_TEST_LOG="$commands" \
+  CURSOR_TEST_KEYCHAIN=locked bash "$strategy" mac >"$temporary_dir/output" 2>&1; then
+  fail 'A locked keychain must reject a broken Cursor CLI link'
+fi
 
 # Failed downloads and successful scripts without a CLI must fail setup.
 for failure in download missing version; do

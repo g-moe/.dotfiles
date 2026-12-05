@@ -1,5 +1,6 @@
 # Dotfiles agent-env (see .agents/agent-env.sh): run agent commands in bash with this zsh's environment and none of its behavior.
 # Each agent marks the commands it runs: Claude Code and Codex set LC_AGENT_SHELL, Pi sets PI_CODING_AGENT, and OpenCode sets OPENCODE.
+# Cursor is not handed over here: its commands replay saved zsh state, so .agents/bin/cursor-agent starts it with bash instead.
 # ssh forwards LC_* by default, so an agent's command on another machine is marked too.
 # Only a non-interactive `zsh -c '<command>'` is handed over; terminals and zsh scripts stay in zsh.
 agent_marker="${LC_AGENT_SHELL:-}${PI_CODING_AGENT:-}${OPENCODE:-}"

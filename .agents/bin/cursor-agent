@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#
+# Dotfiles agent-env (see .agents/agent-env.sh): start Cursor's CLI so its commands run in bash with the agent environment.
+#
+# Cursor runs commands in whichever shell `$SHELL` names, so this starts it with bash instead of the user's zsh.
+# LC_AGENT_SHELL makes the login bash that Cursor saves its shell state from load the agent environment (see .agents/agent-bash-profile.sh).
+# Installed as both `cursor-agent` and `agent`, first on PATH (.zshrc); it runs the real command of the same name from ~/.local/bin.
+#
+# @example
+# cursor-agent -p 'run: node -v' # in tradester-3, prints the Node from its .nvmrc
+set -euo pipefail
+
+command_name="${0##*/}"
+
+SHELL="$(command -v bash)" LC_AGENT_SHELL=1 exec "$HOME/.local/bin/$command_name" "$@"

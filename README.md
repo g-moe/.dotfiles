@@ -12,7 +12,7 @@ source folder as a whole.
 
 ```text
 .
-├── .agents/                Shared agent instructions and skills
+├── .agents/                Shared agent instructions, skills, and agent shell setup
 ├── .archive/               Archived files grouped by former application
 ├── .github/                GitHub templates and repository automation
 ├── .vscode/                Settings for working on this repository

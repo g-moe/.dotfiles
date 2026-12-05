@@ -54,6 +54,10 @@ output="$(agent "$temporary_dir" '' 'echo "$PATH"; node; type g >/dev/null 2>&1 
 output="$(agent "$project/nested" AGENT_ENV_TEST_VALUE=caller 'node; echo "$AGENT_ENV_TEST_VALUE"')"
 [[ "$output" == $'24.22.1\ncaller' ]] || fail "Project Node and caller values must win, got: $output"
 
+# A cd inside the command switches Node to the new folder, quietly
+output="$(agent "$temporary_dir" '' "node; cd '$project/nested'; node; cd '$temporary_dir'; node")"
+[[ "$output" == $'24.22.3\n24.22.1\n24.22.3' ]] || fail "cd must switch Node to each folder's .nvmrc, got: $output"
+
 # Arguments, stdin, and exit status pass through
 output="$(printf 'piped\n' | env -i HOME="$home" PATH=/usr/bin:/bin LC_AGENT_SHELL=1 \
   "$zsh_path" -c 'read -r line; echo "$line $1"; exit 7' zsh first)" && status=0 || status=$?
@@ -71,6 +75,27 @@ for marker in PI_CODING_AGENT=true OPENCODE=1; do
   output="$(env -i HOME="$home" PATH=/usr/bin:/bin "$marker" "$zsh_path" -c 'echo "${BASH_VERSION:+bash} $LC_AGENT_SHELL"')"
   [[ "$output" == 'bash 1' ]] || fail "$marker must hand the command to bash and set LC_AGENT_SHELL, got: $output"
 done
+
+# Cursor's launcher starts the real command with bash and the agent marker, under either name
+mkdir -p "$home/.local/bin"
+printf '#!/bin/sh\necho "${0##*/} shell=${SHELL##*/} lc=$LC_AGENT_SHELL args=$*"\n' >"$home/.local/bin/cursor-agent"
+cp "$home/.local/bin/cursor-agent" "$home/.local/bin/agent"
+chmod +x "$home/.local/bin/cursor-agent" "$home/.local/bin/agent"
+for command_name in cursor-agent agent; do
+  output="$(env -i HOME="$home" PATH=/usr/bin:/bin SHELL="$zsh_path" "$ROOT_DIR/.agents/bin/$command_name" -p 'two words')"
+  [[ "$output" == "$command_name shell=bash lc=1 args=-p two words" ]] ||
+    fail "The $command_name launcher must start the real command with bash and LC_AGENT_SHELL, got: $output"
+done
+
+# An agent's login bash keeps ~/.profile and loads the agent environment; a plain login bash only keeps ~/.profile
+ln -s "$ROOT_DIR/.agents/agent-bash-profile.sh" "$home/.bash_profile"
+printf "export AGENT_ENV_TEST_PROFILE='from profile'\n" >"$home/.profile"
+output="$(cd "$project" && env -i HOME="$home" PATH=/usr/bin:/bin LC_AGENT_SHELL=1 bash -lc 'echo "$AGENT_ENV_TEST_PROFILE"; node; type -t cd')"
+[[ "$output" == $'from profile\n24.22.1\nfunction' ]] ||
+  fail "An agent's login bash must read ~/.profile and load the agent environment, got: $output"
+output="$(cd "$project" && env -i HOME="$home" PATH=/usr/bin:/bin bash -lc 'echo "$AGENT_ENV_TEST_PROFILE"; type -t cd')"
+[[ "$output" == $'from profile\nbuiltin' ]] ||
+  fail "A plain login bash must read only ~/.profile, got: $output"
 
 # Without the marker, zsh is untouched
 output="$(env -i HOME="$home" PATH=/usr/bin:/bin "$zsh_path" -c 'echo "${ZSH_VERSION:+zsh}"')"

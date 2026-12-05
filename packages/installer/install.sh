@@ -78,6 +78,7 @@ install_agents() {
   activate_repo_node "$ROOT_DIR" || die 'Run --development before --agents so Node.js is available.'
 
   run_strategy 'Agent tools' agents/agent-tools.sh
+  run_strategy 'Agent shell' agents/agent-shell.sh
   run_strategy 'Claude Code' agents/claude-code.sh
   run_strategy 'Codex CLI' agents/codex-cli.sh
   run_strategy 'Pi coding agent' agents/pi.sh

@@ -110,4 +110,7 @@ all_body="$(sed -n '/^run_phase() {/,/^}/p' "$INSTALLER_DIR/install.sh")"
 grep -Fq 'install_agents' <<<"$all_body" ||
   fail 'A full install must run agent setup'
 
+expect_file_contains "$INSTALLER_DIR/setup/agents/agent-shell.sh" \
+  '"$ROOT_DIR/.agents/agent-bash-profile.sh" "$HOME/.bash_profile"' 'Agent setup must link the login bash profile'
+
 printf 'Agents setup checks passed.\n'
