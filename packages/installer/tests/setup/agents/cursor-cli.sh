@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$SCRIPT_DIR/../../lib/test.sh"
 
 # Run the strategy with an isolated home and a fake vendor download.
-strategy="$INSTALLER_DIR/setup/development/cursor-cli.sh"
+strategy="$INSTALLER_DIR/setup/agents/cursor-cli.sh"
 temporary_dir="$(mktemp -d)"
 trap 'rm -rf "$temporary_dir"' EXIT
 mkdir -p "$temporary_dir/bin"

@@ -162,7 +162,22 @@ for platform in mac linux; do
     }
   [[ "$(head -n 2 "$commands")" == $'setup\nactivate' ]] ||
     fail "$platform must activate Node in the parent after setup"
-  for consumer in pi.sh opencode.sh vscodium-extensions.sh; do
+  expect_file_contains "$commands" "consumer vscodium-extensions.sh" \
+    "$platform must run vscodium-extensions.sh with Node available"
+
+  : >"$commands"
+  HOME="$temporary_dir/home" PATH="$temporary_dir/bin" \
+    DEVELOPMENT_TEST_LIB="$INSTALLER_DIR/lib/lib.sh" DEVELOPMENT_TEST_OS="$platform" \
+    DEVELOPMENT_TEST_LOG="$commands" DEVELOPMENT_TEST_NVM="$temporary_dir/nvm.sh" \
+    DEVELOPMENT_TEST_NODE_BIN="$temporary_dir/node-bin" \
+    DEVELOPMENT_TEST_NODE_VERSION="$(tr -d '[:space:]' <"$ROOT_DIR/.nvmrc")" \
+    bash "$fixture_installer/install.sh" --agents >"$temporary_dir/output" 2>&1 || {
+      cat "$temporary_dir/output"
+      fail "$platform agent consumers must inherit Node"
+    }
+  [[ "$(head -n 1 "$commands")" == activate ]] ||
+    fail "$platform must activate Node before agent setup"
+  for consumer in pi.sh opencode.sh; do
     expect_file_contains "$commands" "consumer $consumer" \
       "$platform must run $consumer with Node available"
   done

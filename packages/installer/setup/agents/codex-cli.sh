@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-INSTALLER_DIR="$(cd "$APP_DIR/../.." && pwd)"
+SETUP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+INSTALLER_DIR="$(cd "$SETUP_DIR/../.." && pwd)"
 . "$INSTALLER_DIR/lib/lib.sh"
 
-install_codex() {
+install_codex_cli() {
   case "$1" in
     mac) mac ;;
     linux) linux ;;
@@ -16,7 +16,6 @@ install_codex() {
 # ChatGPT bundles Codex inside the app, off PATH; the cask gives terminals
 # and the MCP setup a real `codex`.
 mac() {
-  brew_cask chatgpt
   brew_cask codex
 }
 
@@ -39,4 +38,4 @@ linux() {
   rm -rf "$temporary_dir" "$archive"
 }
 
-install_codex "$1"
+install_codex_cli "$1"

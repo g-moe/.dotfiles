@@ -48,8 +48,7 @@ install_apps() {
   run_strategy 'Passwords and keys' apps/passwords.sh
   run_strategy 'Notes' apps/notes.sh
   run_strategy 'VSCodium' apps/vscodium.sh
-  run_strategy 'Codex' apps/codex.sh
-  run_strategy 'Claude Code' apps/claude-code.sh
+  run_strategy 'ChatGPT' apps/chatgpt.sh
   run_strategy 'Docker' apps/docker.sh
   run_strategy 'Virtual machines' apps/virtual-machines.sh
   run_strategy 'Chrome' apps/chrome.sh
@@ -76,8 +75,17 @@ install_git() {
 }
 
 install_agents() {
+  activate_repo_node "$ROOT_DIR" || die 'Run --development before --agents so Node.js is available.'
+
   run_strategy 'Agent tools' agents/agent-tools.sh
+  run_strategy 'Claude Code' agents/claude-code.sh
+  run_strategy 'Codex CLI' agents/codex-cli.sh
+  run_strategy 'Pi coding agent' agents/pi.sh
+  run_strategy 'OpenCode CLI' agents/opencode.sh
+  run_strategy 'Cursor CLI' agents/cursor-cli.sh
+  run_strategy 'T3 Code' agents/t3-code.sh
   run_strategy 'Agent configuration' agents.sh
+  run_strategy 'Codex configuration' agents/codex.sh
   run_strategy 'Cursor global instructions' agents/cursor-rules.sh
   run_strategy 'Agent skills' agents/skills.sh
   run_strategy 'MCP servers' agents/mcp-servers.sh
@@ -108,17 +116,12 @@ install_development() {
 
   install_run_it
 
-  run_strategy 'Pi coding agent' development/pi.sh
-  run_strategy 'OpenCode CLI' development/opencode.sh
-  run_strategy 'Cursor CLI' development/cursor-cli.sh
-  run_strategy 'T3 Code' development/t3-code.sh
   run_strategy 'AWS CLI' development/aws-cli.sh
   run_strategy 'Cloudflare CLIs' development/cloudflare.sh
   run_strategy 'Zsh' development/zsh.sh
   run_strategy 'tmux configuration' development/tmux.sh
   run_strategy 'VSCodium settings' development/vscodium-settings.sh
   configure_zed
-  run_strategy 'Codex' development/codex.sh
   run_strategy 'VSCodium extensions' development/vscodium-extensions.sh
 }
 
@@ -188,6 +191,7 @@ run_phase() {
     all)
       install_apps
       install_development
+      install_agents
       configure_appearance
       configure_input
       configure_desktop

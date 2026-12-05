@@ -8,7 +8,7 @@ The repo must live at `~/.dotfiles`. The installer links only the config files a
 bash packages/installer/install.sh                 # full machine
 bash packages/installer/install.sh --apps          # one phase
 bash packages/installer/install.sh --git           # Git only
-bash packages/installer/install.sh --agents        # Agent instructions and skills
+bash packages/installer/install.sh --agents        # Coding agents, their tools, instructions, and skills
 bash packages/installer/install.sh --theme         # theme generation + install
 bash packages/installer/install.sh --retire        # remove recorded packages
 bash packages/installer/install.sh --zed           # Zed settings and keymap only
@@ -44,13 +44,13 @@ The only supported Linux base is **Debian 13 (trixie), amd64 or arm64**. In the 
 
 Single strategies and individual phase flags (`--apps`, `--development`, …) skip machine identity. `--all`, `all`, and no argument run the full install and configure it first.
 
-Normal phase runs start with a read-only Linux desktop check, then use this order: `apps` → `development` → `appearance` → `input` → `desktop` → `files` → `access` → `system`. The check runs before every phase flag, so Linux work only starts after Xfce, LightDM, and X11 are ready. Changes to the LightDM X11 session stay in the system phase.
+Normal phase runs start with a read-only Linux desktop check, then use this order: `apps` → `development` → `agents` → `appearance` → `input` → `desktop` → `files` → `access` → `system`. The check runs before every phase flag, so Linux work only starts after Xfce, LightDM, and X11 are ready. Changes to the LightDM X11 session stay in the system phase.
 
 | Phase         | Covers                                                                 |
 | ------------- | ---------------------------------------------------------------------- |
 | `apps`        | Apps (Homebrew / APT / vendor)                                         |
-| `development` | Development tools, coding CLIs, shell, and editor settings             |
-| `agents`      | Agent command-line tools, shared instructions, Claude and Pi settings, skills, usage CLI, and MCP tools |
+| `development` | Development tools, shell, and editor settings                          |
+| `agents`      | Coding agents (Claude Code, Codex, Pi, OpenCode, Cursor, T3 Code), agent command-line tools, shared instructions, settings, skills, usage CLI, and MCP tools |
 | `appearance`  | Wallpaper, screen saver, theme, icons, login screen                    |
 | `input`       | Pointer, touchpad, keyboard, remapping                                 |
 | `desktop`     | Workspaces, items/widgets, windows, lower panel, top bar, name display |
@@ -65,11 +65,11 @@ packages/installer/install.sh       **only** machine-install entry point
 packages/installer/setup/<phase>/…  strategies (launched by install.sh with OS as $1)
 packages/installer/config/          installer-owned configuration loaded by strategies
 packages/installer/setup/identity.sh machine name and color (full installs only)
-packages/installer/setup/agents.sh  agent configuration and usage CLI (--agents only)
+packages/installer/setup/agents.sh  agent configuration and usage CLI (--agents and full install)
 .agents/AGENTS.md                   global instructions shared by the coding clients
 claude/settings.json                personal Claude Code settings linked during agent setup
 pi/settings.json                    personal Pi settings linked during agent setup; uses /bin/zsh
-codex/.codex/                       shared Codex settings linked during development; config.toml links to /etc/codex, ~/.codex/config.toml stays per machine
+codex/.codex/                       shared Codex settings linked during agent setup; config.toml links to /etc/codex, ~/.codex/config.toml stays per machine
 packages/installer/lib/lib.sh       installer library entry point
 packages/installer/tests/           mirrors installer paths (`setup/`, `lib/`, and top-level flow)
 packages/lib/bash/                  standalone reusable Bash library
@@ -113,10 +113,10 @@ Code and `claude/settings.json` to Claude Code's user settings. On each run, it
 replaces the installed contents of the Agents, Codex, Claude Code, and Cursor
 skill folders with links to the current shared skills. Codex's internal
 `.system` skill directory is preserved. The command stops before cleanup when
-the repository has no valid skills. Codex configuration remains part of
-development setup.
+the repository has no valid skills. Agent setup also links the shared Codex
+configuration.
 
-Development setup installs OpenCode under `~/.local`; use `opencode upgrade`
+Agent setup installs OpenCode under `~/.local`; use `opencode upgrade`
 for updates. Pi and OpenCode read the shared `~/.agents/skills` folder.
 Cursor uses a generated `alwaysApply` rule in
 `~/.cursor/plugins/local/garrett-instructions`. Run `--agents` again after

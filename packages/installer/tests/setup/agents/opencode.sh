@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$SCRIPT_DIR/../../lib/test.sh"
-strategy="$INSTALLER_DIR/setup/development/opencode.sh"
+strategy="$INSTALLER_DIR/setup/agents/opencode.sh"
 temporary_dir="$(mktemp -d)"
 trap 'rm -rf "$temporary_dir"' EXIT
 mkdir -p "$temporary_dir/bin"

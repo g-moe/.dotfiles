@@ -75,5 +75,39 @@ expect_file_contains "$INSTALLER_DIR/setup/agents/agent-tools.sh" \
   '/usr/bin/fdfind "$HOME/.local/bin/fd"' 'Linux must expose fdfind as fd'
 expect_file_contains "$INSTALLER_DIR/setup/agents/agent-tools.sh" \
   'download_github_asset pnpm/pnpm' 'Linux must install pnpm outside nvm'
+expect_file_contains "$INSTALLER_DIR/setup/agents/codex-cli.sh" \
+  'brew_cask codex' 'Mac must install the Codex CLI cask'
+expect_file_contains "$INSTALLER_DIR/setup/agents/claude-code.sh" \
+  'brew_cask claude-code' 'Mac must install the Claude Code cask'
+expect_file_contains "$INSTALLER_DIR/setup/agents/claude-code.sh" \
+  'curl -fsSL https://claude.ai/install.sh | bash' \
+  'Linux must use the native Claude Code installer'
+expect_file_contains "$INSTALLER_DIR/setup/agents/claude-code.sh" \
+  'has claude && return 0' \
+  'Linux must not reinstall Claude Code when it is already installed'
+
+pi="$INSTALLER_DIR/setup/agents/pi.sh"
+expect_file_contains "$pi" \
+  'npm install -g --ignore-scripts --min-release-age=0 --prefix "$HOME/.local"' \
+  'Pi must use its non-interactive npm install command'
+expect_file_contains "$pi" '@earendil-works/pi-coding-agent' \
+  'Pi must install the official package'
+expect_file_contains "$pi" '[[ -x "$HOME/.local/bin/pi" ]] && return 0' \
+  'Pi must check its stable executable before installation'
+for platform in mac linux; do
+  platform_body="$(sed -n "/^${platform}() {/,/^}/p" "$pi")"
+  grep -Fq '_install' <<<"$platform_body" ||
+    fail "$platform must use the shared Pi installation path"
+done
+
+agents_body="$(sed -n '/^install_agents() {/,/^}/p' "$INSTALLER_DIR/install.sh")"
+node_line="$(grep -n 'activate_repo_node' <<<"$agents_body" | cut -d: -f1)"
+pi_line="$(grep -n 'agents/pi.sh' <<<"$agents_body" | cut -d: -f1)"
+[[ -n "$node_line" && "$pi_line" -gt "$node_line" ]] ||
+  fail 'Agent setup must activate Node.js before installing Pi'
+
+all_body="$(sed -n '/^run_phase() {/,/^}/p' "$INSTALLER_DIR/install.sh")"
+grep -Fq 'install_agents' <<<"$all_body" ||
+  fail 'A full install must run agent setup'
 
 printf 'Agents setup checks passed.\n'

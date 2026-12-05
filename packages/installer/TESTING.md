@@ -44,7 +44,7 @@ packages/installer/tests/
    incorrect behavior.
 
 For runtime test examples, see
-[Cursor CLI setup](tests/setup/development/cursor-cli.sh) for command replacements
+[Cursor CLI setup](tests/setup/agents/cursor-cli.sh) for command replacements
 and an isolated home, and [skill setup](tests/setup/agents/skills.sh) for file
 changes and repeat runs. Shared Bash library details are in the
 [Bash package README](../lib/bash/README.md).
@@ -54,8 +54,8 @@ changes and repeat runs. Shared Bash library details are in the
 Use the path of the test you changed. For example:
 
 ```bash
-bash -n packages/installer/tests/setup/development/cursor-cli.sh
-bash packages/installer/tests/setup/development/cursor-cli.sh
+bash -n packages/installer/tests/setup/agents/cursor-cli.sh
+bash packages/installer/tests/setup/agents/cursor-cli.sh
 npm run install:test
 git diff --check
 ```
