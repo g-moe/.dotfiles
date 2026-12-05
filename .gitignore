@@ -49,6 +49,7 @@
 !/.agents/
 !/.agents/AGENTS.md
 !/.agents/CLAUDE.md
+!/.agents/agent-env.sh
 !/.agents/skills/
 !/.agents/skills/**
 !/.archive/
@@ -70,6 +71,8 @@
 # Claude Code
 !/claude/
 !/claude/settings.json
+!/claude/claude-agent-env.sh
+!/claude/claude-session-start.sh
 
 # Pi
 !/pi/

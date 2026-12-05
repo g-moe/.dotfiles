@@ -66,7 +66,7 @@ These folders contain application configuration, not installer logic.
 | `vscode/user/`  | Editor settings, keybindings, and extensions for VS Code or VSCodium.                           |
 | `wave/`         | Wave's `browser-settings.json`: Spaces, pinned tabs, routing rules, and hotkeys.                |
 | `zed/user/`     | Zed settings and keymap, individually linked into `~/.config/zed/`.                             |
-| `zsh/`          | `.zshenv`, `.zprofile`, and `.zshrc`. The installer links these into the user's home directory. |
+| `zsh/`          | `.zshenv`, `.zprofile`, and `.zshrc`. The installer links these into the user's home directory. `.zshenv` hands agent commands to bash through `.agents/agent-env.sh`. |
 
 Themes in these folders are outputs. Edit the shared theme tokens and generator
 when a theme needs to change; do not make a one-off edit to only one generated

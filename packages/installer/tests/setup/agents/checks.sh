@@ -67,4 +67,13 @@ mcp_line="$(grep -n "agents/mcp-servers.sh" "$INSTALLER_DIR/install.sh" | cut -d
 [[ "$mcp_line" -gt "$skills_line" ]] ||
   fail 'MCP setup must run after skill setup'
 
+expect_file_contains "$INSTALLER_DIR/setup/agents/agent-tools.sh" \
+  'brew_formula bash ripgrep fd shellcheck ffmpeg pnpm' 'Mac must install bash 5 and the agent tools'
+expect_file_contains "$INSTALLER_DIR/setup/agents/agent-tools.sh" \
+  'apt_install ripgrep fd-find shellcheck ffmpeg' 'Linux must install the agent tools'
+expect_file_contains "$INSTALLER_DIR/setup/agents/agent-tools.sh" \
+  '/usr/bin/fdfind "$HOME/.local/bin/fd"' 'Linux must expose fdfind as fd'
+expect_file_contains "$INSTALLER_DIR/setup/agents/agent-tools.sh" \
+  'download_github_asset pnpm/pnpm' 'Linux must install pnpm outside nvm'
+
 printf 'Agents setup checks passed.\n'

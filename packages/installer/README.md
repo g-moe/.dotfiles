@@ -50,7 +50,7 @@ Normal phase runs start with a read-only Linux desktop check, then use this orde
 | ------------- | ---------------------------------------------------------------------- |
 | `apps`        | Apps (Homebrew / APT / vendor)                                         |
 | `development` | Development tools, coding CLIs, shell, and editor settings             |
-| `agents`      | Shared instructions, Claude and Pi settings, skills, usage CLI, and MCP tools |
+| `agents`      | Agent command-line tools, shared instructions, Claude and Pi settings, skills, usage CLI, and MCP tools |
 | `appearance`  | Wallpaper, screen saver, theme, icons, login screen                    |
 | `input`       | Pointer, touchpad, keyboard, remapping                                 |
 | `desktop`     | Workspaces, items/widgets, windows, lower panel, top bar, name display |

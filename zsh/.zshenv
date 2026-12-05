@@ -1,3 +1,16 @@
+# Dotfiles agent-env (see .agents/agent-env.sh): run agent commands in bash with this zsh's environment and none of its behavior.
+# Each agent marks the commands it runs: Claude Code and Codex set LC_AGENT_SHELL, Pi sets PI_CODING_AGENT, and OpenCode sets OPENCODE.
+# ssh forwards LC_* by default, so an agent's command on another machine is marked too.
+# Only a non-interactive `zsh -c '<command>'` is handed over; terminals and zsh scripts stay in zsh.
+agent_marker="${LC_AGENT_SHELL:-}${PI_CODING_AGENT:-}${OPENCODE:-}"
+if [[ -n "$agent_marker" && -n "${ZSH_EXECUTION_STRING:-}" && ! -o interactive ]]; then
+  agent_bash_path=/opt/homebrew/bin/bash
+  [[ -x "$agent_bash_path" ]] || agent_bash_path=/bin/bash
+  BASH_ENV="$HOME/.dotfiles/.agents/agent-env.sh" \
+    exec "$agent_bash_path" --noprofile --norc -c "$ZSH_EXECUTION_STRING" "$agent_bash_path" "$@"
+fi
+unset agent_marker
+
 # AWS defaults apply to interactive terminals and noninteractive agent commands.
 # Keep an explicitly selected profile or region.
 export AWS_PROFILE="${AWS_PROFILE:-tradester-test}"
