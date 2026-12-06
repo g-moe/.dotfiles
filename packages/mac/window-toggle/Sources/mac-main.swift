@@ -76,6 +76,20 @@ func nextRegularApplication(excluding excludedPID: pid_t) -> NSRunningApplicatio
     return nil
 }
 
+func openApplication(bundleIdentifier: String) {
+    guard let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleIdentifier) else { return }
+
+    var isOpenFinished = false
+    NSWorkspace.shared.openApplication(at: appURL, configuration: NSWorkspace.OpenConfiguration()) { _, _ in
+        isOpenFinished = true
+    }
+
+    let openDeadline = Date().addingTimeInterval(5)
+    while !isOpenFinished && Date() < openDeadline {
+        RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+    }
+}
+
 func focus(_ ids: [Int], windows: [AXUIElement], app: NSRunningApplication, axApp: AXUIElement) {
     app.unhide()
     app.activate(options: [])
@@ -104,7 +118,10 @@ struct MacWindowToggle {
         let app = NSWorkspace.shared.runningApplications.first {
             $0.bundleIdentifier == config.bundleIdentifier || $0.localizedName == config.appName
         }
-        guard let app, app.processIdentifier > 0 else { exit(0) }
+        guard let app, app.processIdentifier > 0 else {
+            openApplication(bundleIdentifier: config.bundleIdentifier)
+            exit(0)
+        }
 
         let axApp = AXUIElementCreateApplication(app.processIdentifier)
         guard let axWindows = get(axApp, kAXWindowsAttribute as CFString) as? [AXUIElement] else { exit(0) }
