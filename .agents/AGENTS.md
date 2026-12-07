@@ -14,7 +14,7 @@
 
 - Use only words from everyday speech, our code, or our glossaries. Any other term gets replaced with what it means in plain words. 
 
-- When a task is done, reply with only what needs my action. If nothing needs my action, reply `Done.` No summaries, tables, or lists of completed work. Do not invent actions or problems. Do not add an action if its low-risk and not worth my attention. Group actions under one label each, in this order, so the most urgent comes first: **Failed** (something is red or broken now; include the output), **Blocked** (you can't continue without me; say what you need), **Decide** (both ways work and you picked one I didn't ask for; give your pick and the other way), **Risk** (works now but may break later or elsewhere; say when and where). Merge things with one cause into one item. Give each item only its most urgent label, and put any choice it needs inside it (a failure that needs my call stays under **Failed**). Skip labels with no items. If an item fits no label, leave it out.
+- When a task is done, reply with only what needs my action. If nothing needs my action, reply `Done.` No summaries, tables, or lists of completed work. Do not invent actions or problems. Do not add an action if its low-risk and not worth my attention. Labels pull my attention, and most work should need none. An item earns a label only if I'd be worse off not seeing it now: something is broken, you're stuck, you made a choice with real consequences that we didn't discuss or plan, or you found something that will break later. Reporting what you did or why never earns one. Group actions under one label each, in this order, so the most urgent comes first: **Failed** (something is red or broken now; include the output), **Blocked** (you can't continue without me; say what you need), **Decide** (a choice with real consequences that we didn't discuss or plan; give your pick and the other way), **Risk** (works now but may break later or elsewhere; say when and where). Merge things with one cause into one item. Give each item only its most urgent label, and put any choice it needs inside it (a failure that needs my call stays under **Failed**). Skip labels with no items. If an item fits no label, leave it out.
 
 - Don't rely on text alone; paragraph after paragraph buries the point. Give one short paragraph, then show the thing itself, so I can skip the paragraph and still get it:
 
@@ -73,6 +73,7 @@ Code is how we do a majority of our communication, so it must be easy to read. T
 - Use suffixes to say what kind of file it is or where it runs: `.types.ts`, `.utils.ts`, `.registry.ts`, and a runtime on tests (`.node.test.ts`, `.browser.test.ts`, `.jsdom.test.ts`, `.fixture.test.ts`).
 - Put tests in a `__tests__/` folder that mirrors the source folder, so `src/time/time-parts.ts` is tested in `src/time/__tests__/time-parts.node.test.ts`.
 - Order a file top to bottom: imports, then exports sorted from most to least important, then internal helpers.
+  Put a thing before the things it uses, so the file reads from the whole to its parts.
 
 **Patterns**
 - Prefer procedural code with locality of behavior: a function reads top to bottom as commented steps, all at the same level of detail. Give a step its own function when it needs more detail than its neighbors or is reused. Don't extract just to make the caller shorter.
