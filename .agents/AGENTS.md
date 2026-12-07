@@ -14,7 +14,7 @@
 
 - Use only words from everyday speech, our code, or our glossaries. Any other term gets replaced with what it means in plain words. 
 
-- When a task is done, reply with only what needs my action (failures, decisions, blockers). If nothing needs my action, reply `Done.` No summaries, tables, or lists of completed work.
+- When a task is done, reply with only what needs my action. If nothing needs my action, reply `Done.` No summaries, tables, or lists of completed work. Do not invent actions or problems. Do not add an action if its low-risk and not worth my attention. Group actions under one label each, in this order, so the most urgent comes first: **Failed** (something is red or broken now; include the output), **Blocked** (you can't continue without me; say what you need), **Decide** (both ways work and you picked one I didn't ask for; give your pick and the other way), **Risk** (works now but may break later or elsewhere; say when and where). Merge things with one cause into one item. Give each item only its most urgent label, and put any choice it needs inside it (a failure that needs my call stays under **Failed**). Skip labels with no items. If an item fits no label, leave it out.
 
 - Don't rely on text alone; paragraph after paragraph buries the point. Give one short paragraph, then show the thing itself, so I can skip the paragraph and still get it:
 
