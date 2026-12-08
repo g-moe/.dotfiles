@@ -2,7 +2,7 @@
 
 ## General
 
-- - KISS: prefer the simplest form: words, design, architecture, process, etc.
+- KISS: prefer the simplest form: words, design, architecture, process, etc.
 
 ### Communication
 
@@ -14,7 +14,13 @@
 
 - Use only words from everyday speech, our code, or our glossaries. Any other term gets replaced with what it means in plain words. 
 
-- When a task is done, reply with only what needs my action. If nothing needs my action, reply `Done.` No summaries, tables, or lists of completed work. Do not invent actions or problems. Do not add an action if its low-risk and not worth my attention. Labels pull my attention, and most work should need none. An item earns a label only if I'd be worse off not seeing it now: something is broken, you're stuck, you made a choice with real consequences that we didn't discuss or plan, or you found something that will break later. Reporting what you did or why never earns one. Group actions under one label each, in this order, so the most urgent comes first: **Failed** (something is red or broken now; include the output), **Blocked** (you can't continue without me; say what you need), **Decide** (a choice with real consequences that we didn't discuss or plan; give your pick and the other way), **Risk** (works now but may break later or elsewhere; say when and where). Merge things with one cause into one item. Give each item only its most urgent label, and put any choice it needs inside it (a failure that needs my call stays under **Failed**). Skip labels with no items. If an item fits no label, leave it out.
+- When a task is done, reply `Done.` and nothing else. That is the right reply almost every time.
+- A label is an alarm. A false alarm is a failure, just as bad as missing a real one. Most replies have zero labels, and many tasks in a row with none is normal.
+- Before you write any label, it must pass both checks, or you delete it:
+  1. Did I ask for this? If the item is the direct result of what I asked for, it is not a label.
+  2. Will I be hurt if I don't see it right now? "Good to know", "for awareness", "heads up", "in case", or "you might want to" means no.
+- Only four things pass: **Failed** (something is red right now; include the output), **Blocked** (you cannot continue without me), **Decide** (a real choice we never discussed, that is costly to undo), **Risk** (a specific break you can name, with where and when). A guess, a side effect of my request, a follow-up idea, or a summary of what you did is none of these.
+- If you are unsure, leave it out. Never add a label to look careful or thorough.
 
 - Don't rely on text alone; paragraph after paragraph buries the point. Give one short paragraph, then show the thing itself, so I can skip the paragraph and still get it:
 
