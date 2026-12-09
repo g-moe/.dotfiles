@@ -50,6 +50,16 @@ output="$(agent "$temporary_dir" '' 'echo "$PATH"; node; type g >/dev/null 2>&1 
 [[ "$output" == *"$home/installer-bin"* ]] || fail 'PATH must include folders added in zsh files'
 [[ "$output" == *$'\n24.22.3\nno-alias' ]] || fail "Default Node must be the newest 24, got: $output"
 
+# PATH follows zsh's order over a bare caller PATH, like an ssh command's, and keeps folders only the caller has
+mkdir -p "$home/caller-bin"
+printf '#!/bin/sh\necho zsh-copy\n' >"$home/installer-bin/agent-env-test-tool"
+printf '#!/bin/sh\necho caller-copy\n' >"$home/caller-bin/agent-env-test-tool"
+printf '#!/bin/sh\necho caller-only\n' >"$home/caller-bin/agent-env-test-caller-tool"
+chmod +x "$home/installer-bin/agent-env-test-tool" "$home/caller-bin/agent-env-test-tool" "$home/caller-bin/agent-env-test-caller-tool"
+output="$(cd "$temporary_dir" && env -i HOME="$home" PATH="$home/caller-bin:/usr/bin:/bin" LC_AGENT_SHELL=1 \
+  "$zsh_path" -c 'agent-env-test-tool; agent-env-test-caller-tool')"
+[[ "$output" == $'zsh-copy\ncaller-only' ]] || fail "PATH must follow zsh's order and keep caller-only folders, got: $output"
+
 # The nearest .nvmrc picks Node, and a caller's own value wins
 output="$(agent "$project/nested" AGENT_ENV_TEST_VALUE=caller 'node; echo "$AGENT_ENV_TEST_VALUE"')"
 [[ "$output" == $'24.22.1\ncaller' ]] || fail "Project Node and caller values must win, got: $output"
