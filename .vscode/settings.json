@@ -6,6 +6,12 @@
 	},
 	"js/ts.experimental.useTsgo": true,
 	"js/ts.tsdk.path": "node_modules/typescript/lib",
+	"json.schemas": [
+		{
+			"fileMatch": ["/vscode/user/settings.json"],
+			"url": "vscode://schemas/settings/user"
+		}
+	],
 	"[javascript]": {
 		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
