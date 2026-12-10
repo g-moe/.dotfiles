@@ -6,10 +6,11 @@
 #
 # Joining an existing session types ssh again in any host pane that has dropped back to its local shell.
 #
-# Usage: ssh-fleet [--restart] [--install | --cmd=COMMAND]
+# Usage: ssh-fleet [--restart] [--install | --cmd=COMMAND | --clear]
 #   --restart  Kill the ssh-fleet session first, then build it again.
 #   --cmd      Type COMMAND into every pane (this machine and each host) and press Enter.
 #              Pass it as --cmd=COMMAND or --cmd COMMAND, quoted as one argument.
+#   --clear    Type clear into every pane and press Enter; the same as --cmd=clear.
 #   --install  Stop before touching anything if this machine has uncommitted changes or unpushed commits.
 #              Otherwise, in every pane (this machine and each host), stash local changes, reset ~/.dotfiles
 #              to origin/main, and run npm run install:agents. The stash is a timestamped backup that is never
@@ -55,14 +56,16 @@ SHELL_PATTERN='^(zsh|bash|sh|fish)$'
 FALLBACK_COLUMNS=200
 FALLBACK_LINES=50
 
-USAGE='Usage: ssh-fleet [--restart] [--install | --cmd=COMMAND]
+USAGE='Usage: ssh-fleet [--restart] [--install | --cmd=COMMAND | --clear]
   --restart  Kill the ssh-fleet session first, then build it again.
   --install  Stop if this machine has local work; otherwise, in every pane, stash, reset ~/.dotfiles to origin/main, and run npm run install:agents.
   --cmd      Type COMMAND into every pane and press Enter, e.g. --cmd="aws sso login --profile my-profile".
+  --clear    Type clear into every pane and press Enter.
   --help     Show this help.'
 
 restart=0
 install=0
+clear=0
 command=''
 aliases=()
 
@@ -71,6 +74,7 @@ read_args() {
     case "$1" in
       --restart) restart=1 ;;
       --install) install=1 ;;
+      --clear) clear=1 ;;
       --cmd=*) command="${1#--cmd=}" ;;
       --cmd)
         (($# > 1)) || die 'Missing command after --cmd. Run ssh-fleet --help.'
@@ -86,9 +90,15 @@ read_args() {
     shift
   done
 
-  # Both type into the same panes, so the second would land as input to the first
-  if ((install)) && [[ -n "$command" ]]; then
-    die 'Pass --install or --cmd, not both.'
+  # Each types into the same panes, so a second would land as input to the first
+  local has_command=0
+  [[ -z "$command" ]] || has_command=1
+  if ((install + clear + has_command > 1)); then
+    die 'Pass only one of --install, --cmd, or --clear.'
+  fi
+
+  if ((clear)); then
+    command='clear'
   fi
 }
 

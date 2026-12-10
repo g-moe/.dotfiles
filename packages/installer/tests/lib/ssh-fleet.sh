@@ -135,6 +135,15 @@ expect_command "send-keys -t %1 $fleet_command Enter" '--cmd COMMAND must run in
 run_fleet --cmd && fail '--cmd accepted a missing command'
 TEST_HAS_SESSION=0 run_fleet --install --cmd="$fleet_command" && fail 'ssh-fleet accepted --install with --cmd'
 grep -q '^send-keys' "$TEST_COMMANDS" && fail '--install with --cmd must not type into panes'
+
+# --clear types clear into every pane, and stops when paired with --cmd or --install
+TEST_HAS_SESSION=0 run_fleet --clear || fail 'ssh-fleet --clear must run on an existing session'
+expect_command 'send-keys -t %0 clear Enter' '--clear must run on this machine'
+expect_command 'send-keys -t %1 clear Enter' '--clear must run in the first host pane'
+expect_command 'send-keys -t %2 clear Enter' '--clear must run in the second host pane'
+TEST_HAS_SESSION=0 run_fleet --clear --cmd="$fleet_command" && fail 'ssh-fleet accepted --clear with --cmd'
+TEST_HAS_SESSION=0 run_fleet --install --clear && fail 'ssh-fleet accepted --install with --clear'
+grep -q '^send-keys' "$TEST_COMMANDS" && fail '--install with --clear must not type into panes'
 unset TEST_PANE_LIST
 
 # Inside tmux, ssh-fleet switches instead of attaching
