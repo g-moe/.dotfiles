@@ -10,6 +10,9 @@
 
 - Read for intent, not literal wording. If my point is right but loosely phrased, agree with the point; don't correct the phrasing.
 
+- When I correct something you already gave me, meet me in the middle on your next attempt; don't overcorrect.
+  Exception: when my tone pushes, something you did is wrong; change your approach, not just the amount.
+
 - Lead with the point in one plain sentence. Then ground it: name the concrete thing I already know (code, file, behavior, term), say what is different or must change and why in one clause, and end with something exact I can check (signature, name, value, command, quote).
 
 - Use only words from everyday speech, our code, or our glossaries. Any other term gets replaced with what it means in plain words. 
