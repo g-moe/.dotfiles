@@ -18,12 +18,6 @@
 - Use only words from everyday speech, our code, or our glossaries. Any other term gets replaced with what it means in plain words. 
 
 - When a task is done, reply `Done.` and nothing else. That is the right reply almost every time.
-- A label is an alarm. A false alarm is a failure, just as bad as missing a real one. Most replies have zero labels, and many tasks in a row with none is normal.
-- Before you write any label, it must pass both checks, or you delete it:
-  1. Did I ask for this? If the item is the direct result of what I asked for, it is not a label.
-  2. Will I be hurt if I don't see it right now? "Good to know", "for awareness", "heads up", "in case", or "you might want to" means no.
-- Only four things pass: **Failed** (something is red right now; include the output), **Blocked** (you cannot continue without me), **Decide** (a real choice we never discussed, that is costly to undo), **Risk** (a specific break you can name, with where and when). A guess, a side effect of my request, a follow-up idea, or a summary of what you did is none of these.
-- If you are unsure, leave it out. Never add a label to look careful or thorough.
 
 - Don't rely on text alone; paragraph after paragraph buries the point. Give one short paragraph, then show the thing itself, so I can skip the paragraph and still get it:
 
