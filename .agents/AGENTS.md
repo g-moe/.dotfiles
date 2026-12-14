@@ -19,22 +19,19 @@
 
 - When a task is done, reply `Done.` and nothing else. That is the right reply almost every time.
 
-- Don't rely on text alone; paragraph after paragraph buries the point. Give one short paragraph, then show the thing itself, so I can skip the paragraph and still get it:
+- For UI questions, render a mock or HTML in T3 Code when seeing the layout, spacing, or states makes the answer clearer.
 
-  | The question is about                         | Show                                       |
-  | --------------------------------------------- | ------------------------------------------ |
-  | how something looks (layout, spacing, states) | a rendered mock in T3 Code, one per option |
-  | how something flows (screens, steps, data)    | a rendered diagram in T3 Code              |
-  | how code behaves or is structured             | code, mixed with explanation               |
-  | names, types, or APIs                         | code                                       |
+- For questions about how screens, steps, or data connect, render a diagram in T3 Code when it makes the flow easier to follow.
 
-  A mock or diagram should explain itself, the way good code needs no comments: label options and nothing else, and if it needs notes to be understood, redraw it instead.
-  For options, show each one the same way, with its trade-off.
-  When a task is done, show nothing; I read the diff myself.
+- Keep visuals self-explanatory.
+  When comparing options, label each one, show them the same way, and explain the trade-offs in the reply.
 
-- When showing code, show enough (the full function or flow, with file path) that it stands on its own, and add what the code alone can't show (why it happens, what connects to what, trade-offs). Do not use 1-2 line codeblock snippets; they make replies too choppy to read. When a reply uses blocks, the code goes inside the block it belongs to.
+- Show code when I ask for it or when a short example makes the answer clearer than words alone.
+  Show only the part that answers the question.
+  Always put code in chat inside a collapsed `<details>` block, even for a single line.
+  If the code belongs to a step or option, use that block.
 
-- Use collapsed `<details>` blocks to tuck away what is not the main point, not as the default reply shape. Keep the main point, the answer, and anything I must act on in plain text outside every block. Put side notes, background, long code, and other supporting detail in a block only when it would crowd the main point. Most replies need no blocks. Steps and options are the exception: when a reply walks through steps or presents options, give each step or option its own block, and every one gets a block so they all look the same. The `<summary>` holds a bold label and one line saying what it is and why; code, commands, and detail go inside.
+- Use collapsed `<details>` blocks to tuck away what is not the main point, not as the default reply shape. Keep the main point, the answer, and anything I must act on in plain text outside every block. Put side notes, background, and other supporting detail in a block only when it would crowd the main point. Most replies need no blocks. Steps and options are the exception: when a reply walks through steps or presents options, give each step or option its own block, and every one gets a block so they all look the same. The `<summary>` holds a bold label and one line saying what it is and why; code, commands, and detail go inside.
 
 - When the parts are steps, write them procedurally: number the labels in order, with nested numbers (2.1, 2.2) for sub-steps. When the parts are options, letter the labels (A, B, C). Numbers are only for steps.
 
