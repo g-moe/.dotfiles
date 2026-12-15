@@ -425,6 +425,8 @@
 	"workbench.editor.showTabIndex": true,
 	"workbench.editor.tabActionLocation": "left",
 	"remote.autoForwardPorts": false,
+	"remote.forwardOnOpen": false,
+	"remote.restoreForwardedPorts": false,
 	"files.autoSave": "afterDelay",
 	"files.hotExit": "off",
 	"terminal.integrated.tabs.location": "left",
