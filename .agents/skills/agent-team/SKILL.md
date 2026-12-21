@@ -27,6 +27,7 @@ Orchestrate a reusable three-agent team for the user's task. The current agent (
 - Give all agents the current scope, the repo path, and the relevant `AGENTS.md` rules.
 - The current agent (manager) keeps the team active, replaces or works around dead/unresponsive teammates, and asks the team to agree or vote on the final answer, solution, or next steps.
 - Name each subagent after its personality, followed by a numeric team suffix, such as Pragmatist-1 and Skeptic-1. Use the same number suffix for all subagents on the same team. Only refer to each subagent by its name. Never use any other naming schema.
+- While the team works, never relay a teammate's reply into chat. At most post one status line, such as "Pragmatist-1 is done; waiting on Skeptic-1 and Minimalist-1."
 
 ## Steps
 
@@ -34,4 +35,13 @@ Orchestrate a reusable three-agent team for the user's task. The current agent (
 2. Reuse the existing team, or spawn three agents if needed.
 3. Ask each agent for a clear result, not open-ended chatter.
 4. Wait for the team when their answers are needed.
-5. Summarize the team's agreement, disagreement, vote, and chosen path.
+5. Reply once with the team's result, using the reply shape below.
+
+## Reply Shape
+
+Use three bold headings, in this order, with a few sentences of plain prose under each.
+No tables, no nested bullets, and no section per teammate.
+
+- **Agree**: what the whole team agrees on, and why in one clause each.
+- **Disagree**: each split, with the vote count, who is on each side by name, and each side's reason.
+- **General**: the team's overall answer to the user's question and the path it recommends, including any call left to the user.
