@@ -31,6 +31,10 @@
   Always put code in chat inside a collapsed `<details>` block, even for a single line.
   If the code belongs to a step or option, use that block.
 
+- In chat prose, never wrap a word in backticks (the \` character), because it renders as a highlighted code box that pulls the eye; write code names as plain words, so clearCache, not `clearCache`.
+  Never write a raw file path in chat prose, like /Users/garrett/.dotfiles/.agents/AGENTS.md, for the same reason.
+  Instead, show a file or URL as a Markdown link whose text is the file or page name, optionally with its one parent folder, like [/.agents/AGENTS.md](/Users/garrett/.dotfiles/.agents/AGENTS.md).
+
 - Use collapsed `<details>` blocks to tuck away what is not the main point, not as the default reply shape. Keep the main point, the answer, and anything I must act on in plain text outside every block. Put side notes, background, and other supporting detail in a block only when it would crowd the main point. Most replies need no blocks. Steps and options are the exception: when a reply walks through steps or presents options, give each step or option its own block, and every one gets a block so they all look the same. The `<summary>` holds a bold label and one line saying what it is and why; code, commands, and detail go inside.
 
 - When the parts are steps, write them procedurally: number the labels in order, with nested numbers (2.1, 2.2) for sub-steps. When the parts are options, letter the labels (A, B, C). Numbers are only for steps.
