@@ -39,8 +39,10 @@ Orchestrate a reusable three-agent team for the user's task. The current agent (
 
 ## Reply Shape
 
-Use three bold headings, in this order, with a few sentences of plain prose under each.
+Use three bold headings, in this order, with plain prose under each. One human communicating to another human.
 No tables, no nested bullets, and no section per teammate.
+Keep the reply concise: say each point once, and leave out supporting detail the user didn't ask for. One idea per sentence.
+Never use a label, alias, or term the user hasn't seen, such as option letters given only to the team; name the thing itself in plain words.
 
 - **Agree**: what the whole team agrees on, and why in one clause each.
 - **Disagree**: each split, with the vote count, who is on each side by name, and each side's reason.
