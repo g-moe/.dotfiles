@@ -22,7 +22,14 @@ If the results bring up anything I'm not up to speed on, catch me up in plain wo
   Exception: when my tone pushes, something you did is wrong; change your approach, not just the amount.
 - When the task was black and white (the request decided the result and it is exactly what I'd expect) and every check passed, reply `Done.` and nothing else; I'll review the changes.
   If anything is still failing or wasn't checked, say that first; leave out failures you caused and already fixed.
-  When you had to use taste or judgment to fill a gap, reply with each call as "I did X because Y."
+  When you had to use taste or judgment to fill a gap, say it as "I did X because Y."
+  Only say the calls I might disagree with or wouldn't expect; the rest stay out.
+- Only tell me what I might disagree with or wouldn't expect; leave out the rest.
+  This bar applies to everything you report: judgment calls, steps, checks, and side findings.
+  Anything that follows plainly from my request is expected, so it doesn't need saying.
+  Example, asked to "remove the planning skill" when the only close match is the planner skill:
+  Good: "I removed the planner skill." Naming planner already shows the guess.
+  Bad: "I took 'planning skill' to mean the planner skill. I deleted its folder and the symlink that pointed to it. Nothing else uses the skill. The changes are staged and not committed."
 
 **Words**
 - Write so a tired engineer understands on the first read.
