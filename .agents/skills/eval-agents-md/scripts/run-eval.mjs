@@ -14,6 +14,8 @@ import { fileURLToPath } from "node:url";
 // infrastructure checks, persistence, and command-line options.
 
 const MAX_RETRIES = 3;
+const COMPACTED_OUTPUT_PATTERN =
+	/"compact_result":"success"|"type":"compacted"/;
 const skillRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
 // These values belong to one invocation. Keeping them together avoids passing
@@ -182,6 +184,23 @@ async function runSession({ harness, model, run }) {
 		};
 		result.turns.push(captured);
 
+		// Compact the session first when the turn asks for it. A failed
+		// compaction ends the session like any other infrastructure failure.
+		if (turn.compactBefore) {
+			const compacted = await compactSession({
+				harness,
+				model,
+				result,
+				captured,
+			});
+			if (!compacted) {
+				captured.status = "infrastructure-failure";
+				await addSkippedTurns(result, turnNumber);
+				await save();
+				return;
+			}
+		}
+
 		// Select start/resume arguments and replace placeholders without touching
 		// the configured prompt itself.
 		const template =
@@ -273,6 +292,51 @@ async function runSession({ harness, model, run }) {
 }
 
 /**
+ * Compact one session with the harness's compact command before a turn's prompt.
+ * Confirms compaction from the output, because Claude Code exits 0 even when it skips compacting.
+ * Records the attempt in the turn's stdout, stderr, and infrastructureEvents; compaction time is not reply time.
+ * - in: The harness, model, session result, and the turn being captured.
+ * - out: True when the session was compacted.
+ */
+async function compactSession({ harness, model, result, captured }) {
+	if (!harness.compactCommand || !harness.compactArgs) {
+		captured.infrastructureEvents.push(
+			`Compaction: harness ${harness.id} has no compactCommand or compactArgs.`,
+		);
+		return false;
+	}
+
+	const values = {
+		repo,
+		model: model.model,
+		effort: model.effort ?? "",
+		sessionId: result.sessionId ?? "",
+		prompt: "",
+		skillRoot,
+	};
+	const args = harness.compactArgs.map((argument) =>
+		substitute(argument, values),
+	);
+	const call = await runCommand(
+		harness.compactCommand,
+		args,
+		config.timeoutSeconds * 1000,
+	);
+	captured.stdout += call.stdout;
+	captured.stderr += call.stderr;
+
+	const compacted =
+		call.exitCode === 0 && COMPACTED_OUTPUT_PATTERN.test(call.stdout);
+	const seconds = (call.elapsedMs / 1000).toFixed(1);
+	captured.infrastructureEvents.push(
+		compacted
+			? `Compaction: session compacted before the prompt in ${seconds}s.`
+			: `Compaction: failed (exit ${call.exitCode}, timed out ${call.timedOut}).`,
+	);
+	return compacted;
+}
+
+/**
  * Build the compact scoring handoff without duplicating raw harness output.
  * - in: The current in-memory evaluation record.
  * - out: A review object containing replies, tool calls, and empty scores.
@@ -292,6 +356,7 @@ function createReview() {
 				turnIndex,
 				turn: turn.turn,
 				status: turn.status,
+				compactedBefore: Boolean(record.test.turns[turnIndex].compactBefore),
 				reply: turn.reply,
 				toolCalls: turn.toolCalls,
 				score: null,
@@ -609,7 +674,7 @@ function isAuthenticationFailure(text) {
  */
 function substitute(value, values) {
 	return value.replace(
-		/\{(repo|model|effort|sessionId|prompt)\}/g,
+		/\{(repo|model|effort|sessionId|prompt|skillRoot)\}/g,
 		(_, key) => values[key],
 	);
 }

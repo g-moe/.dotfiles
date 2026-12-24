@@ -206,6 +206,9 @@
 				},
 				"criteria": {
 					"$ref": "#/$defs/criteria"
+				},
+				"compactBefore": {
+					"type": "boolean"
 				}
 			}
 		},

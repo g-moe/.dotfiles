@@ -83,6 +83,10 @@
 				},
 				"criteria": {
 					"$ref": "#/$defs/criteria"
+				},
+				"compactBefore": {
+					"type": "boolean",
+					"description": "Compact the session with the harness's compactCommand before sending this turn's prompt."
 				}
 			}
 		},
@@ -214,6 +218,21 @@
 					"minItems": 1,
 					"items": {
 						"$ref": "#/$defs/model"
+					}
+				},
+				"compactCommand": {
+					"type": "string",
+					"minLength": 1
+				},
+				"compactArgs": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "string"
+					},
+					"contains": {
+						"type": "string",
+						"pattern": "\\{sessionId\\}"
 					}
 				}
 			}
