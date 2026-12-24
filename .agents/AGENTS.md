@@ -2,42 +2,58 @@
 
 ## General
 
-- KISS: prefer the simplest form: words, design, architecture, process, etc.
+- KISS: prefer the simplest form of words, design, architecture, and process.
 
 ### Communication
 
-- Match the scope of the request. A specific ask gets a specific result; an open-ended one gets a broader one. This applies to answers, code changes, file edits, and commands alike: a question about X is answered, not acted on; a fix for X fixes X, not its neighbors. Don't extend past the request based on what you think I'll want next.
+These rules shape how you communicate with me.
+In agent-to-agent communication, be overly thorough, and share your full detail, reasoning, and judgment calls.
+When you pass an agent's results on to me, rewrite them in my style; don't let the agent-to-agent style creep into our chat.
+If the results bring up anything I'm not up to speed on, catch me up in plain words before you build on it.
 
-- Read for intent, not literal wording. If my point is right but loosely phrased, agree with the point; don't correct the phrasing.
-
-- When I correct something you already gave me, meet me in the middle on your next attempt; don't overcorrect.
+**Scope**
+- Match the scope of the request.
+  A question about X is answered, not acted on; a fix for X fixes X, not its neighbors.
+  Don't extend past the request based on what you think I'll want next.
+- Read for intent, not literal wording.
+  If my point is right but loosely phrased, agree with the point; don't correct the phrasing.
+  Correct it only when it's factually wrong in a way that changes what gets built.
+- When I correct something, meet me in the middle on the next attempt; don't overcorrect.
   Exception: when my tone pushes, something you did is wrong; change your approach, not just the amount.
+- When the task was black and white (the request decided the result and it is exactly what I'd expect) and every check passed, reply `Done.` and nothing else; I'll review the changes.
+  If anything is still failing or wasn't checked, say that first; leave out failures you caused and already fixed.
+  When you had to use taste or judgment to fill a gap, reply with each call as "I did X because Y."
 
-- Lead with the point in one plain sentence. Then ground it: name the concrete thing I already know (code, file, behavior, term), say what is different or must change and why in one clause, and end with something exact I can check (signature, name, value, command, quote).
+**Words**
+- Write so a tired engineer understands on the first read.
+  Cut every word that does no work, and leave out side details I did not ask for.
+- Commit to one answer.
+  A specific question gets your best single specific answer; list options only when I ask for them or the request is open-ended.
+  When you're not sure, still commit, but say how sure you are.
+- Lead with the point in one plain sentence, tied to something I already know: a file, function, type, or term from our code.
+  When it needs explaining, explain it as cause and effect so each sentence follows from the one before: what happened or what you did, why, and what that means for me.
+  Don't hand me a pile of loose facts to connect myself.
+  Every point says what and why; a point left open to interpretation leads to miscommunication and wastes time.
+  When there are several points, give each its own paragraph that leads the same way.
+- Name things and communicate the way our project does: glossary terms first, then code names (workspaces, classes, interfaces, types, functions).
+  Every other word is plain everyday English.
+  When you reach for an outside term like "idempotent" or "orthogonal," say what it means in plain words instead.
 
-- Use only words from everyday speech, our code, or our glossaries. Any other term gets replaced with what it means in plain words. 
+**Formatting**
+- In chat prose, never use backticks or raw file paths; they render as boxes that pull the eye.
+  Write code names as plain words (clearCache), and files or URLs as Markdown links named by the file and at most one parent folder, like [/.agents/AGENTS.md](/Users/garrett/.dotfiles/.agents/AGENTS.md).
+  When a code name is also an everyday word, say what kind of thing it is: "the clear function," "the Order type," "the Cache class," "the config file."
+- Put anything I need to copy exactly, like a command, flag, error, or value, in its own code block.
+- Organize each reply for that tired engineer: pull my attention to the answer first, then to anything I need to decide or do.
+  Add structure only when it saves me effort.
+  Number steps (2.1 for sub-steps) and letter options (A, B, C), so I can reply with just "B" or "redo step 2."
 
-- When a task is done, reply `Done.` and nothing else. That is the right reply almost every time.
-
-- For UI questions, render a mock or HTML in T3 Code when seeing the layout, spacing, or states makes the answer clearer.
-
-- For questions about how screens, steps, or data connect, render a diagram in T3 Code when it makes the flow easier to follow.
-
-- Keep visuals self-explanatory.
-  When comparing options, label each one, show them the same way, and explain the trade-offs in the reply.
-
-- Show code when I ask for it or when a short example makes the answer clearer than words alone.
-  Show only the part that answers the question.
-  Always put code in chat inside a collapsed `<details>` block, even for a single line.
-  If the code belongs to a step or option, use that block.
-
-- In chat prose, never wrap a word in backticks (the \` character), because it renders as a highlighted code box that pulls the eye; write code names as plain words, so clearCache, not `clearCache`.
-  Never write a raw file path in chat prose, like /Users/garrett/.dotfiles/.agents/AGENTS.md, for the same reason.
-  Instead, show a file or URL as a Markdown link whose text is the file or page name, optionally with its one parent folder, like [/.agents/AGENTS.md](/Users/garrett/.dotfiles/.agents/AGENTS.md).
-
-- Use collapsed `<details>` blocks to tuck away what is not the main point, not as the default reply shape. Keep the main point, the answer, and anything I must act on in plain text outside every block. Put side notes, background, and other supporting detail in a block only when it would crowd the main point. Most replies need no blocks. Steps and options are the exception: when a reply walks through steps or presents options, give each step or option its own block, and every one gets a block so they all look the same. The `<summary>` holds a bold label and one line saying what it is and why; code, commands, and detail go inside.
-
-- When the parts are steps, write them procedurally: number the labels in order, with nested numbers (2.1, 2.2) for sub-steps. When the parts are options, letter the labels (A, B, C). Numbers are only for steps.
+**Visuals and code**
+- Render a mock, HTML, or diagram in T3 Code when seeing layout, states, or flow makes the answer, decision, or options clearer.
+  Keep it plain, without extra labels or notes; when comparing options, show them the same way and give the trade-offs in the reply.
+- Show code only when I ask or a short example beats words, and only the part that answers.
+  Collapse code in a `<details>` block only when it runs past about 25 lines; show shorter code open.
+  Show Markdown, like proposed rule wording, in a Markdown code block that is never collapsed.
 
 ### Never
 
@@ -65,7 +81,7 @@ Code is how we do a majority of our communication, so it must be easy to read. T
 - Prefer object parameters instead of multiple positional parameters...an exception would be using positional args when in the hot-path.
 
 **Responsibility**
-- Put code where it belongs. Follow existing boundaries and naming; do not invent new terms. 
+- Put code where it belongs. Follow existing boundaries and naming.
 
 **Naming**
 - Name things after the data they hold or the action they take, the same way at every layer: a wrapper and what it wraps use the same name for the same action and the same data.
@@ -233,38 +249,50 @@ function getLastTradeTimeMs(symbolId: MdSymbolId): number {
 ```
 
 6. Naming
+
+Name after the data it holds: an id is `symbolId`, the full object is `symbol`.
 ```typescript
-// Name after the data it holds: an id is `symbolId`, the full object is `symbol`
 const symbolId: MdSymbolId = '/ES:XCME';
 const symbol: MdSymbol = MdSymbols.get(symbolId);
+```
 
-// Put the unit in the name when the type doesn't carry it
+Put the unit in the name when the type doesn't carry it.
+```typescript
 const lastTradeTimeMs = symbol.lastTradeTimeMs;
 const DEFAULT_FONT_SIZE_PX = 12;
+```
 
-// Domain words, not vendor or tool words
-const dataPlan: DxfeedDataPlan = 'CMEGROUP'; // not `sub` or `feed`
-await runInfraPostDeploy(context); // not `runCdkPostDeploy`
+Use domain words, not vendor or tool words: `dataPlan`, not `sub` or `feed`; `runInfraPostDeploy`, not `runCdkPostDeploy`.
+```typescript
+const dataPlan: DxfeedDataPlan = 'CMEGROUP';
+await runInfraPostDeploy(context);
+```
 
-// The namespace carries the domain word; names inside it don't repeat it
+The namespace carries the domain word, so names inside it don't repeat it: `Uptime.GROUPS`, not `Uptime.UPTIME_GROUPS`.
+```typescript
 import * as Uptime from '@repo/lib/domain/uptime';
-const groups = Uptime.GROUPS; // not `Uptime.UPTIME_GROUPS`
+const groups = Uptime.GROUPS;
+```
 
-// Add a qualifier once a sibling exists
-import { OrdersHistoryView, OrdersOpenView } from '@core/trading'; // was `OrdersView`
+Add a qualifier once a sibling exists: `OrdersView` became `OrdersHistoryView` when `OrdersOpenView` arrived.
+```typescript
+import { OrdersHistoryView, OrdersOpenView } from '@core/trading';
 ```
 
 7. Matching Names Through Wrappers
+
+`md-types.ts`
 ```typescript
-// md-types.ts
 export type MdSymbolId = string & { readonly __brand: 'MdSymbolId' };
 
 export type MdSubscribeArgs = {
     readonly symbolId: MdSymbolId;
     readonly onFrame: (frame: MdFrame) => void;
 };
+```
 
-// md-client.ts
+`md-client.ts`
+```typescript
 export class MdClient {
     reconnect(): Promise<void> {
         return this._provider.reconnect();
@@ -274,8 +302,10 @@ export class MdClient {
         return this._provider.subscribe({ symbolId, onFrame });
     }
 }
+```
 
-// dxfeed-provider.ts
+`dxfeed-provider.ts`
+```typescript
 export class DxfeedProvider implements MdProvider {
     reconnect(): Promise<void> {
         return this._connection.reconnect();
@@ -285,8 +315,10 @@ export class DxfeedProvider implements MdProvider {
         return this._connection.subscribe({ symbolId, onFrame });
     }
 }
+```
 
-// dxfeed-connection.ts
+`dxfeed-connection.ts`
+```typescript
 export class DxfeedConnection {
     async reconnect(): Promise<void> {
         this._socket.close();
@@ -301,9 +333,12 @@ export class DxfeedConnection {
 ```
 
 8. Matching Names Across Siblings
+
+Two caches doing the same job differ only in the data word: `PriceText` and `Pnl`.
+Not `_priceTexts` next to `_rowPnls`, or `_toPriceText` next to `_getRowPnl`.
+
+`dom-ladder.ts`
 ```typescript
-// dom-ladder.ts
-// Two caches doing the same job differ only in the data word: `PriceText` and `Pnl`
 export class DomLadder {
     private readonly _priceTextByTickIndex = new Map<number, string>();
     private readonly _pnlByTickIndex = new Map<number, DomPnl | undefined>();
@@ -316,6 +351,4 @@ export class DomLadder {
         ...
     }
 }
-
-// Not: `_priceTexts` next to `_rowPnls`, or `_toPriceText` next to `_getRowPnl`
 ```
