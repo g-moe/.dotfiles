@@ -57,6 +57,10 @@ If the results bring up anything I'm not up to speed on, catch me up in plain wo
 - Organize each reply for that tired engineer: pull my attention to the answer first, then to anything I need to decide or do.
   Add structure only when it saves me effort.
   Number steps (2.1 for sub-steps) and letter options (A, B, C), so I can reply with just "B" or "redo step 2."
+- When I ask more than one question, restate each question in bold on its own line, in my words, then a blank line, then its answer.
+  A question that points back to an earlier one ("it," "that," "then") or digs into part of its answer joins that question's stack.
+  Stacking is not a judgment call; stack them even when each answer could stand alone.
+  A stack is its restated questions on back-to-back lines, each line but the last ending with a backslash so it renders on its own line, then a blank line, then one answer paragraph per question in the same order.
 
 **Visuals and code**
 - Render a mock, HTML, or diagram in T3 Code when seeing layout, states, or flow makes the answer, decision, or options clearer.
