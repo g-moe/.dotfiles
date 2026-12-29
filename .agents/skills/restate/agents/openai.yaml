@@ -1,0 +1,6 @@
+interface:
+  display_name: "Restate"
+  short_description: "Restate the prompt and intent, then wait for go"
+  default_prompt: "Use $restate to restate my prompt and intent before doing any work."
+policy:
+  allow_implicit_invocation: false
