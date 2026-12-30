@@ -1925,10 +1925,6 @@
 		"when": "editorFocus"
 	},
     {
-		"key": "cmd+e cmd+f",
-		"command": "search.action.openEditor"
-	},
-	{
 		"key": "shift+alt+cmd+g",
 		"command": "-editor.action.announceCursorPosition",
 		"when": "accessibilityModeEnabled && editorTextFocus"
@@ -1963,5 +1959,15 @@
     {
         "key": "ctrl+shift+alt+f",
         "command": "workbench.action.navigateForwardInNavigationLocations"
+    },
+    {
+        "key": "cmd+i",
+        "command": "-search.action.searchWithAI",
+        "when": "hasAIResultProviderKey && searchViewletFocus"
+    },
+    {
+        "key": "cmd+e cmd+f",
+        "command": "workbench.action.findInFiles",
+        "when": "!isSessionsWindow"
     }
 ]
