@@ -181,10 +181,11 @@ Code is how we do a majority of our communication, so it must be easy to read. T
 **Comments**
 
 Code carries meaning through names, constants, and types, not comments.
-Comments are rare. Only these two kinds are allowed; write no other kind, and drop any other kind you copy or move.
+Comments are rare. Only these three kinds are allowed; write no other kind, and drop any other kind you copy or move.
 
 1. Doc block on a function, class, or component (JSDoc, or `<!-- @component -->` in Svelte): what it does, what callers must know that the signature can't say, any detail on why it is shaped this way or a link to the algorithm it implements, and an `@example`.
 2. Step comment: one line above each chunk of a long procedural function, naming the step.
+3. AAA comment: Arrange, Act, Assert comments in test files.
 
 Details you instinctively want to put in a comment on a line of code belong in doc blocks, markdown files, and commit messages.
 
@@ -298,7 +299,38 @@ function updateRowsPnl({ rows, price }: UpdateRowsPnlParams): void {
 }
 ```
 
-5. Not Allowed
+5. Arrange, Act, Assert in a Test (comment kind 3)
+
+Each AAA comment names its phase, then says what that phase sets up, does, or checks.
+```typescript
+it('fills a market order at the best ask', () => {
+    // Arrange: A book with a one-tick spread and a market buy order.
+    const book = createBook({ bestAsk: 5012.25, bestBid: 5012 });
+    const order = createOrder({ side: 'buy', type: 'market' });
+
+    // Act: Match the order against the book.
+    const fill = matchOrder({ book, order });
+
+    // Assert: The buy fills at the ask, not the bid.
+    expect(fill.price).toBe(5012.25);
+});
+```
+
+In a test matrix, the comments describe every row, not one case.
+```typescript
+it.each(['rejected', 'cancelled', 'expired'] as const)('closes no position for a %s order', status => {
+    // Arrange: An order that ended without a fill.
+    const order = createOrder({ status });
+
+    // Act: Apply the order to an empty account.
+    const account = applyOrder({ account: createAccount(), order });
+
+    // Assert: An unfilled order never opens a position.
+    expect(account.positions).toHaveLength(0);
+});
+```
+
+6. Not Allowed
 
 ```typescript
 // Increment the retry count
@@ -324,7 +356,7 @@ function getLastTradeTimeMs(symbolId: MdSymbolId): number {
 }
 ```
 
-6. Naming
+7. Naming
 
 Name after the data it holds: an id is `symbolId`, the full object is `symbol`.
 ```typescript
@@ -355,7 +387,7 @@ Add a qualifier once a sibling exists: `OrdersView` became `OrdersHistoryView` w
 import { OrdersHistoryView, OrdersOpenView } from '@core/trading';
 ```
 
-7. Matching Names Through Wrappers
+8. Matching Names Through Wrappers
 
 `md-types.ts`
 ```typescript
@@ -408,7 +440,7 @@ export class DxfeedConnection {
 }
 ```
 
-8. Matching Names Across Siblings
+9. Matching Names Across Siblings
 
 Two caches doing the same job differ only in the data word: `PriceText` and `Pnl`.
 Not `_priceTexts` next to `_rowPnls`, or `_toPriceText` next to `_getRowPnl`.
