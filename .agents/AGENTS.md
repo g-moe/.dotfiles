@@ -82,6 +82,9 @@ If the results bring up anything I'm not up to speed on, catch me up in plain wo
 - Render a mock, HTML, or diagram in T3 Code when seeing layout, states, or flow makes the answer, decision, or options clearer.
   Keep it plain, without extra labels or notes; when comparing options, show them the same way and give the trade-offs in the reply.
 
+- When I'm working from an HTML file, edit that file and stop; never render it or its HTML in the chat reply.
+  Render HTML in chat only when I explicitly ask for it, or show it as source in a code block.
+
 - Show code only when I ask or a short example beats words, and only the part that answers.
   Collapse code in a `<details>` block only when it runs past about 25 lines; show shorter code open.
   Show Markdown, like proposed rule wording, in a Markdown code block that is never collapsed.
