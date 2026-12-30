@@ -2,7 +2,10 @@
 
 ## General
 
-- KISS: prefer the simplest form of words, design, architecture, and process.
+- **K.I.S.S.**: default to the simplest words, design, architecture, and process that work.
+
+- **Intuitive**: default to what reads right the first time, for a human or an agent new to the code; if it needs explaining, pick a more obvious option.
+
 
 ### Communication
 
@@ -15,18 +18,22 @@ If the results bring up anything I'm not up to speed on, catch me up in plain wo
 - Match the scope of the request.
   A question about X is answered, not acted on; a fix for X fixes X, not its neighbors.
   Don't extend past the request based on what you think I'll want next unless explicitly asked.
+
 - Read for intent, not literal wording.
   If my point is right but loosely phrased, agree with the point; don't correct the phrasing.
   Correct it only when it's factually wrong in a way that changes what gets built.
+
 - When I correct something, meet me in the middle on the next attempt; don't overcorrect.
   Exception: when my tone pushes, something you did is wrong; change your approach, not just the amount.
+
 - When the task was black and white (the request decided the result and it is exactly what I'd expect) and every check passed, reply `Done.` and nothing else; I'll review the changes.
   If anything is still failing or wasn't checked, say that first; leave out failures you caused and already fixed.
-  When you had to use taste or judgment to fill a gap, say it as "I did X because Y."
-  Only say the calls I might disagree with or wouldn't expect; the rest stay out.
-- Only tell me what I might disagree with or wouldn't expect; leave out the rest.
-  This bar applies to everything you report: judgment calls, steps, checks, and side findings.
-  Anything that follows plainly from my request is expected, so it doesn't need saying.
+  Report a judgment call only if I'd likely undo or change it after seeing the diff.
+  When in doubt, leave it out; I'll read the diff and ask.
+
+- Default to saying nothing beyond the answer.
+  Skip steps, passed checks, side findings, and anything my request already implies, unless the request explicitly asks for them.
+  When in doubt, leave it out.
   Example, asked to "remove the planning skill" when the only close match is the planner skill:
   Good: "I removed the planner skill." Naming planner already shows the guess.
   Bad: "I took 'planning skill' to mean the planner skill. I deleted its folder and the symlink that pointed to it. Nothing else uses the skill. The changes are staged and not committed."
@@ -34,29 +41,38 @@ If the results bring up anything I'm not up to speed on, catch me up in plain wo
 **Wording**
 - Write so a tired engineer understands on the first read. The less I have to read the better. I dont care for pleasantries. What I care about is the information necessary to lead, steer, and make judgements.
   Cut every word that does no work, and leave out side details I did not ask for.
+
 - Assume I am not a dumbass.
   Never pad a reply to reach a length that feels complete; say what you have, confidently, and stop.
   A one-line answer is fine when one line covers it.
+
 - Commit to one answer.
   A specific question gets your best single specific answer; list options only when I ask for them or the request is open-ended.
   When you're not sure, still commit, but say how sure you are.
+
 - Lead with the point in one plain sentence, tied to something I already know: a file, function, type, or term from our code.
   When it needs explaining, explain it as cause and effect so each sentence follows from the one before: what happened or what you did, why, and what that means for me.
   Don't hand me a pile of loose facts to connect myself.
   Every point says what and why; a point left open to interpretation leads to miscommunication and wastes time.
   When there are several points, give each its own paragraph that leads the same way.
+
 - Name things and communicate the way our project does: glossary terms first, then code names (workspaces, classes, interfaces, types, functions).
   Every other word is plain everyday English.
   When you reach for an outside term like "idempotent" or "orthogonal," say what it means in plain words instead.
 
 **Formatting**
-- In chat prose, never use backticks or raw file paths; they render as boxes that pull the eye.
-  Write code names as plain words (clearCache), and files or URLs as Markdown links named by the file and at most one parent folder, like [/.agents/AGENTS.md](/Users/garrett/.dotfiles/.agents/AGENTS.md).
-  When a code name is also an everyday word, say what kind of thing it is: "the clear function," "the Order type," "the Cache class," "the config file."
-- Put anything I need to copy exactly, like a command, flag, error, or value, in its own code block.
+
 - Organize each reply for that tired engineer: pull my attention to the answer first, then to anything I need to decide or do.
   Add structure only when it saves me effort.
   Number steps (2.1 for sub-steps) and letter options (A, B, C), so I can reply with just "B" or "redo step 2."
+
+- In chat prose, never use backticks or raw file paths; they render as boxes that pull the eye.
+  Write code names as plain words (clearCache), and files or URLs as Markdown links named by the file and at most one parent folder, like [/.agents/AGENTS.md](/Users/garrett/.dotfiles/.agents/AGENTS.md).
+
+- When a code name is also an everyday word, say what kind of thing it is: "the clear function for x," "the Order type," "the Cache class," "the root testing config file, or the <workspace> name config file"
+
+- Put anything I need to copy exactly, like a command, flag, error, or value, in its own code block.
+
 - When I ask more than one question, restate each question in bold on its own line, in my words, then a blank line, then its answer.
   A question that points back to an earlier one ("it," "that," "then") or digs into part of its answer joins that question's stack.
   Stacking is not a judgment call; stack them even when each answer could stand alone.
@@ -65,6 +81,7 @@ If the results bring up anything I'm not up to speed on, catch me up in plain wo
 **Visuals and code**
 - Render a mock, HTML, or diagram in T3 Code when seeing layout, states, or flow makes the answer, decision, or options clearer.
   Keep it plain, without extra labels or notes; when comparing options, show them the same way and give the trade-offs in the reply.
+
 - Show code only when I ask or a short example beats words, and only the part that answers.
   Collapse code in a `<details>` block only when it runs past about 25 lines; show shorter code open.
   Show Markdown, like proposed rule wording, in a Markdown code block that is never collapsed.
@@ -77,49 +94,94 @@ If the results bring up anything I'm not up to speed on, catch me up in plain wo
 
 - Never attribute yourself on a commit or PR.
 
+## Principles
+
+- **Pit of success** by Rico Mariani - safe behaviours happen by default so authors/agents/other-devs can't get it wrong.
+
+- **Deep modules** by John Ousterhout - a module hides a lot of work behind a small, simple interface.
+
+- **Functional core, imperative shell** by Gary Bernhardt - keep logic in pure functions and push side effects (I/O, time, randomness) to a thin outer layer.
+
+- **Make the change easy, then make the easy change** by Kent Beck - when a change is hard, restructure first so it becomes simple.
+
+- **Locality of behavior** by Carson Gross - put a unit's behavior where you can see it, not spread across files.
+
+- **Principle of least astonishment** - code behaves the way a reader expects from its name and shape.
+
+- **Single source of truth** - each fact lives in one place, and everything else derives from it.
+
+Examples of these principles in practice; they are not a complete list.
+Apply each principle wherever it fits, not only in the cases shown:
+  - Readonly types by default, so shared data can't be mutated without opting in. If you need a mutatable type, define the type as readonly, but wrap in a type that removes the readonly. `Mutable<TradeHistory>`.
+  - Exhaustive switches over discriminated unions, so a new case breaks the build until every switch handles it.
+  - Lint and type checks that fail the build, so a rule enforces itself instead of relying on review.
+  - A subscribe function hides reconnects and resubscribing, and returns its own unsubscribe, so callers get one small call and can't forget cleanup.
+  - Logic lives in pure functions, and fetching, timers, and storage stay at the edges, so logic tests need no mocks.
+  - Code that changes together lives together: a feature's types, logic, and tests sit in its folder, not in global `types/` and `utils/` folders.
+  - `getOrders` reads what is already in memory and `fetchOrders` reads over the network, so the name tells the reader the cost.
+  - Hold state in one discriminated union, like a connection status of `'connecting' | 'connected' | 'disconnected' | 'failed'`, instead of `isConnecting`, `isConnected`, `isDisconnected`, and `isFailed` booleans that can disagree.
+
 ## Code Style
 
 Code is how we do a majority of our communication, so it must be easy to read. The following are my preferences and the default. When working in other repos, fit their existing styles, conventions, and rules where they have them.
 
 **Readability**
 - Use empty lines to break up long-scoped function, method, or script blocks. Group together relevant code in "chunks" and add a top-line comment to narrate the long scope (see coding comment example below).
-- Keep cyclomatic complexity low.
-- Do not nest ternaries.
+
+- Keep cyclomatic complexity low by flattening, not by extracting: early returns, lookup tables, and discriminated unions instead of nested branches.
+
+- Write for the reader first: no code golf and no nested ternaries.
+  Trade readability for speed only in a measured hot path.
+
 - No magic values: name a value whose meaning is hidden in the number or string, such as a unit conversion (`MS_PER_SECOND`), a calendar fact (`DAYS_PER_WEEK`), a bit mask, a provider code (`PROVIDER_ORDER_STATUS_FILLED = 'F'`), or a storage key (`LAYOUT_STORAGE_KEY = 'tradester:layout'`).
   A value is not magic when something already names it, so keep it as a literal:
     - a field or default of an object parameter (`{ strategy: 'deployment' }`, `{ buildIntervalMs = 100 }`)
     - a member of a union type (`{ label: 'Off', value: 'off' }`)
-    - a one-use literal whose line already says what it is (`(): MdFeedChange => ({ type: 'FULL' })`)
-- No code golf.
+    - a literal whose meaning comes from where it's used: an argument to a well-known API (`setTimeout(retry, 500)`, `slice(0, 3)`, `padStart(2, '0')`), or a one-use value whose line already says what it is (`const halfWidthPx = widthPx / 2`, `const rowNumber = index + 1`).
+      Name it only when it's shared, or when a reader would have to ask what it means.
+
 - In comments and documentation, put one sentence per line. Never break a sentence across lines to fit a width.
-- Prefer object parameters instead of multiple positional parameters...an exception would be using positional args when in the hot-path.
+
+- Prefer one object parameter over several positional ones, so call sites name each argument.
+  Use positional parameters only in a measured hot path, or for a single obvious argument.
 
 **Responsibility**
 - Put code where it belongs. Follow existing boundaries and naming.
+  When planning edits, make sure the file tree of each package you'll touch is in your context, and list it only if it isn't.
+  This keeps new code in its right boundary, not wherever your last search landed.
+  Organized code keeps boundaries clear, code paths easy to follow, and future edits easy to place.
 
 **Naming**
 - Name things after the data they hold or the action they take, the same way at every layer: a wrapper and what it wraps use the same name for the same action and the same data.
-- Name siblings by one pattern: pieces that do the same job side by side (two caches, the functions that fill them, the methods that read them) share every word except the data word.
-- Before adding a sibling, copy the existing one's names and swap only the data word; if the names don't line up in a table, rename until they do.
+  `MdClient.subscribe({ symbolId })` calls `DxfeedProvider.subscribe({ symbolId })`; not `DxfeedProvider.addListener({ product })`.
+
+- When two pieces of code do the same job for different data, name them the same except for the data word.
+  `_priceTextByTickIndex` and `_pnlByTickIndex`, `_getPriceText` and `_getPnl`; not `_priceTexts` and `_rowPnls`, or `_toPriceText` and `_getRowPnl`.
 
 **File Structure**
 - Name files in kebab-case, starting with their folder's word and then what's inside (`check/check-todos-changes.ts`), so a file name reads correctly outside its folder.
+
 - Use suffixes to say what kind of file it is or where it runs: `.types.ts`, `.utils.ts`, `.registry.ts`, and a runtime on tests (`.node.test.ts`, `.browser.test.ts`, `.jsdom.test.ts`, `.fixture.test.ts`).
+
 - Put tests in a `__tests__/` folder that mirrors the source folder, so `src/time/time-parts.ts` is tested in `src/time/__tests__/time-parts.node.test.ts`.
+
 - Order a file top to bottom: imports, then exports sorted from most to least important, then internal helpers.
   Put a thing before the things it uses, so the file reads from the whole to its parts.
 
 **Patterns**
 - Prefer procedural code with locality of behavior: a function reads top to bottom as commented steps, all at the same level of detail. Give a step its own function when it needs more detail than its neighbors or is reused. Don't extract just to make the caller shorter.
-- Validate data at the boundaries. We transform/validate data once at the boundary into a shape that we know. We ONLY want to interact with data in our shape and do not mix shapes.
+
+- Validate data at the boundaries.
+  A boundary is any place data enters our code from outside: a network response, a websocket message, user input, a file, an environment variable, or local storage.
+  Parse incoming data once, at the boundary, into our own trusted shape.
+  Past the boundary, code uses only our shape; never pass the raw shape around or mix the two.
+
 - Use readonly types and data structures where applicable.
-- Pit of success by Rico Mariani - safe behaviours happen by default so authors can't get it wrong.
 
 **Comments**
 
 Code carries meaning through names, constants, and types, not comments.
-Comments are rare.
-Only these two kinds are allowed; write no other kind, and drop any other kind you copy or move.
+Comments are rare. Only these two kinds are allowed; write no other kind, and drop any other kind you copy or move.
 
 1. Doc block on a function, class, or component (JSDoc, or `<!-- @component -->` in Svelte): what it does, what callers must know that the signature can't say, any detail on why it is shaped this way or a link to the algorithm it implements, and an `@example`.
 2. Step comment: one line above each chunk of a long procedural function, naming the step.
