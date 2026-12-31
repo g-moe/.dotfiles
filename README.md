@@ -16,7 +16,6 @@ source folder as a whole.
 ├── .archive/               Archived files grouped by former application
 ├── .github/                GitHub templates and repository automation
 ├── .vscode/                Settings for working on this repository
-├── arc/                    Arc routing configuration
 ├── claude/                 Claude Code settings
 ├── codex/.codex/           Codex settings and keybindings
 ├── ghostty/                Ghostty configuration and generated themes
@@ -52,7 +51,6 @@ These folders contain application configuration, not installer logic.
 
 | Folder          | Contents                                                                                        |
 | --------------- | ----------------------------------------------------------------------------------------------- |
-| `arc/`          | Arc's `StorableLinkRouting.json`. It stores Arc Space IDs and is used on macOS.                 |
 | `claude/`       | Personal Claude Code settings.                                                                  |
 | `codex/.codex/` | Personal Codex configuration and keybindings.                                                   |
 | `ghostty/`      | Ghostty config and the light and dark generated themes.                                         |

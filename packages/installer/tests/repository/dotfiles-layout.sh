@@ -25,7 +25,6 @@ codex/.codex/keybindings.json
 .oxfmtrc.json
 .vscode
 AGENTS.md
-arc/StorableLinkRouting.json
 ghostty/config
 favicon.png
 images/white.png
@@ -79,7 +78,6 @@ codex
 AGENTS.md
 README.md
 TODO.md
-arc
 displays
 favicon.png
 ghostty

@@ -14,9 +14,8 @@ install_chrome() {
 }
 
 mac() {
-  brew_cask google-chrome arc
+  brew_cask google-chrome
   [[ -d '/Applications/Google Chrome.app' ]] || die 'Google Chrome is missing after installation.'
-  [[ -d '/Applications/Arc.app' ]] || die 'Arc is missing after installation.'
 }
 
 linux() {

@@ -16,8 +16,8 @@ trap 'rm -rf "$temporary_dir"' EXIT
     return "${brew_status:-0}"
   }
 
-  brew_cask google-chrome arc
-  expected_arguments=$'install\n--no-ask\n--cask\n--force\ngoogle-chrome\narc'
+  brew_cask google-chrome firefox
+  expected_arguments=$'install\n--no-ask\n--cask\n--force\ngoogle-chrome\nfirefox'
   [[ "$(cat "$temporary_dir/brew-arguments")" == "$expected_arguments" ]] ||
     fail 'cask installs must force replacement and preserve every requested cask'
 
