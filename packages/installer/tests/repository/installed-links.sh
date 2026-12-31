@@ -29,7 +29,7 @@ while IFS= read -r source; do
   expect_link "$source" "$HOME/.config/nvim/$relative"
 done < <(find "$ROOT_DIR/nvim" -type f | sort)
 
-expect_link "$ROOT_DIR/codex/.codex/config.toml" "$HOME/.codex/config.toml"
+expect_link "$ROOT_DIR/codex/.codex/config.toml" /etc/codex/config.toml
 expect_link "$ROOT_DIR/codex/.codex/keybindings.json" "$HOME/.codex/keybindings.json"
 expect_link "$ROOT_DIR/claude/settings.json" "$HOME/.claude/settings.json"
 expect_link "$ROOT_DIR/.agents/agent-bash-profile.sh" "$HOME/.bash_profile"
